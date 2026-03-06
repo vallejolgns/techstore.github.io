@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStore Pro | Mantenimiento Informático</title>
+
+<style>
+/* ESTILOS BASE MODIFICADOS PARA FONDO */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    /* Aplicando la imagen de fondo solicitada */
+    background-image: url('Gemini_Generated_Image_3o6tjy3o6tjy3o6t.png');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: #333;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(255, 255, 255, 0.95); /* Ligeramente transparente para integrarse */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 100;
+}
+
+.logo { font-weight: bold; font-size: 20px; color: #111; }
+
+.auth-buttons { display: flex; gap: 10px; }
+.auth-buttons button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.login { background: #0071e3; color: white; }
+.register { background: white; border: 1px solid #0071e3; color: #0071e3; }
+
+.user-panel { display: none; align-items: center; gap: 10px; }
+.avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: #0071e3; color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold;
+}
+
+.hero {
+    height: 60vh; /* Reducido un poco para dar espacio a los servicios */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    background: rgba(0,0,0,0.2); /* Superposición para legibilidad */
+}
+
+/* NUEVA SECCIÓN: MANTENIMIENTO INFORMÁTICO (Reemplaza Casinos) */
+.mantenimiento-section {
+    padding: 60px 8%;
+    background: rgba(255, 255, 255, 0.9); /* Fondo translúcido sobre la imagen base */
+    text-align: center;
+}
+.mantenimiento-section h2 {
+    margin-bottom: 40px;
+    color: #0071e3;
+    font-size: 32px;
+}
+.services-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+.service-card {
+    display: inline-block;
+    width: 280px;
+    text-align: left;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+.service-card:hover { transform: translateY(-5px); }
+
+/* Imágenes simuladas generadas por IA para mantenimiento */
+.service-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.service-card .info { padding: 20px; }
+.service-card .name { font-size: 20px; font-weight: bold; margin-bottom: 10px; color: #111; }
+.service-card .desc { font-size: 14px; color: #666; margin-bottom: 15px; height: 60px; overflow: hidden; }
+
+.service-card a {
+    display: block;
+    padding: 12px;
+    background: #0071e3;
+    color: white;
+    text-decoration: none;
+    text-align: center;
+    border-radius: 8px;
+    font-weight: bold;
+}
+.service-card a:hover { background: #005bb5; }
+
+/* =========================================
+   ESTILOS DEL CHATBOT PERSONALIZADO
+   ========================================= */
+#chat-circle {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #0071e3;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+}
+
+#chat-box {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    display: none; /* Oculto por defecto */
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.chat-header {
+    background: #0071e3;
+    color: white;
+    padding: 15px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+}
+.chat-header .close-chat { cursor: pointer; }
+
+#chat-content {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f9f9f9;
+}
+
+.message { margin-bottom: 15px; max-width: 80%; padding: 10px; border-radius: 10px; font-size: 14px; }
+.message.bot { background: #e1f0ff; align-self: flex-start; border-bottom-left-radius: 0; }
+.message.user { background: #0071e3; color: white; align-self: flex-end; margin-left: auto; border-bottom-right-radius: 0; }
+
+.chat-input-area {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #eee;
+    background: white;
+}
+#chat-input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+}
+#send-btn {
+    background: #0071e3;
+    color: white;
+    border: none;
+    padding: 0 15px;
+    margin-left: 5px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TechStore Pro</div>
+
+    <div class="auth-buttons" id="auth">
+        <button class="login" onclick="window.location.href='login.html'">Iniciar sesión</button>
+        <button class="register" onclick="window.location.href='register.html'">Registrarse</button>
+    </div>
+
+    <div class="user-panel" id="userPanel">
+        <div class="avatar" id="avatar"></div>
+        <div>
+            <div id="username"></div>
+            <div style="color:green;font-size:13px;">✔ Sesión iniciada</div>
+            <div style="color:red;font-size:13px;cursor:pointer;" onclick="cerrarSesion()">Cerrar sesión</div>
+        </div>
+    </div>
+</header>
+
+<div class="hero">
+    Bienvenido a TechStore Pro
+</div>
+
+<div class="mantenimiento-section">
+    <h2>Servicios de Mantenimiento Informático Pro</h2>
+
+    <div class="services-container">
+        
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=400&auto=format&fit=crop" alt="Limpieza PC">
+            <div class="info">
+                <div class="name">Limpieza y Optimización</div>
+                <div class="desc">Eliminación de polvo físico, pasta térmica y optimización de arranque de sistema.</div>
+                <a href="javascript:void(0)" onclick="solicitarInfo('Limpieza y Optimización')">Solicitar Presupuesto</a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?q=80&w=400&auto=format&fit=crop" alt="Reparación">
+            <div class="info">
+                <div class="name">Reparación de Hardware</div>
+                <div class="desc">Cambio de pantallas, teclados, discos SSD y componentes internos.</div>
+                <a href="javascript:void(0)" onclick="solicitarInfo('Reparación de Hardware')">Solicitar Presupuesto</a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=400&auto=format&fit=crop" alt="Redes">
+            <div class="info">
+                <div class="name">Redes y Seguridad</div>
+                <div class="desc">Configuración de Routers, Wi-Fi mesh, VPNs y eliminación de Malware.</div>
+                <a href="javascript:void(0)" onclick="solicitarInfo('Redes y Seguridad')">Solicitar Presupuesto</a>
+            </div>
+        </div>
+
+        <div class="service-card">
+            <img src="https://images.unsplash.com/photo-1629652487043-fb2825838f8c?q=80&w=400&auto=format&fit=crop" alt="Sistemas Operativos">
+            <div class="info">
+                <div class="name">Sistemas Operativos</div>
+                <div class="desc">Instalación, formateo y actualización de Windows, macOS y Linux.</div>
+                <a href="javascript:void(0)" onclick="solicitarInfo('Sistemas Operativos')">Solicitar Presupuesto</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="chat-circle">🗨️</div>
+
+<div id="chat-box">
+    <div class="chat-header">
+        <span>Soporte Técnico TechStore</span>
+        <span class="close-chat" id="close-chat">✖</span>
+    </div>
+    <div id="chat-content">
+        <div class="message bot">¡Hola! Soy el asistente de TechStore Pro. ¿En qué puedo ayudarte hoy con tu equipo? (Prueba preguntar: precios, horario o contacto)</div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chat-input" placeholder="Escribe tu duda general...">
+        <button id="send-btn">Enviar</button>
+    </div>
+</div>
+
+<script>
+// --- FUNCIÓN PARA CONECTAR TARJETAS CON EL CHAT ---
+function solicitarInfo(nombreServicio) {
+    const chatBox = document.getElementById('chat-box');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+    
+    // Abrir el chat
+    chatBox.style.display = 'flex';
+    
+    // Escribir la pregunta automáticamente
+    chatInput.value = `¿Cuál es el precio del servicio de ${nombreServicio}?`;
+    
+    // Simular el clic en enviar
+    sendBtn.click();
+}
+
+document.addEventListener("DOMContentLoaded", function(){
+
+    // --- LÓGICA ORIGINAL DE USUARIO (NO TOCAR) ---
+    const user = localStorage.getItem("user");
+    const auth = document.getElementById("auth");
+    const userPanel = document.getElementById("userPanel");
+    const avatar = document.getElementById("avatar");
+    const username = document.getElementById("username");
+
+    if(user){
+        auth.style.display="none";
+        userPanel.style.display="flex";
+        username.textContent=user;
+        avatar.textContent=user.charAt(0).toUpperCase();
+    }
+
+    // --- LÓGICA DEL CHATBOT PERSONALIZADO ---
+    const chatCircle = document.getElementById('chat-circle');
+    const chatBox = document.getElementById('chat-box');
+    const closeChat = document.getElementById('close-chat');
+    const chatInput = document.getElementById('chat-input');
+    const sendBtn = document.getElementById('send-btn');
+    const chatContent = document.getElementById('chat-content');
+
+    let esperandoIdentificacion = false;
+
+    chatCircle.addEventListener('click', () => { chatBox.style.display = 'flex'; });
+    closeChat.addEventListener('click', () => { chatBox.style.display = 'none'; });
+
+    function addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message', sender);
+        msgDiv.textContent = text;
+        chatContent.appendChild(msgDiv);
+        chatContent.scrollTop = chatContent.scrollHeight;
+    }
+
+    function handleUserMessage() {
+        const text = chatInput.value.trim();
+        if (text === "") return;
+
+        addMessage(text, 'user');
+        chatInput.value = '';
+
+        if (esperandoIdentificacion) {
+            finalizarEnvioAlAdmin(text);
+            return;
+        }
+
+        setTimeout(() => {
+            responderDuda(text);
+        }, 1000);
+    }
+
+    sendBtn.addEventListener('click', handleUserMessage);
+    chatInput.addEventListener('keypress', (e) => {
+        if(e.key === 'Enter') handleUserMessage();
+    });
+
+    // --- LÓGICA DE RESPUESTA ACTUALIZADA CON PRECIOS ESPECÍFICOS ---
+    function responderDuda(preguntaUser) {
+        const duda = preguntaUser.toLowerCase();
+        let respuesta = "";
+
+        // Respuestas específicas por servicio solicitado desde el botón
+        if (duda.includes("limpieza")) {
+            respuesta = "El servicio de Limpieza y Optimización tiene un precio de 30€. Incluye limpieza física profunda y cambio de pasta térmica.";
+        } else if (duda.includes("reparación") || duda.includes("hardware")) {
+            respuesta = "La reparación de Hardware comienza desde los 50€ más el coste de las piezas necesarias. ¿Qué componente te falla?";
+        } else if (duda.includes("redes") || duda.includes("seguridad")) {
+            respuesta = "La configuración de Redes y Seguridad tiene un coste base de 45€, dependiendo de la complejidad de la instalación.";
+        } else if (duda.includes("sistemas") || duda.includes("operativos")) {
+            respuesta = "La instalación o formateo de Sistemas Operativos cuesta 40€ (licencias no incluidas).";
+        }
+        // Respuestas generales originales
+        else if (duda.includes("precio") || duda.includes("cuanto cuesta")) {
+            respuesta = "Nuestros servicios básicos empiezan en 30€. Si pinchas en el botón de presupuesto de cada tarjeta, te diré el precio exacto.";
+        } else if (duda.includes("horario") || duda.includes("abierto")) {
+            respuesta = "Estamos disponibles de Lunes a Viernes de 9:00 a 19:00 y Sábados de 10:00 a 14:00.";
+        } else if (duda.includes("contacto") || duda.includes("telefono") || duda.includes("mail")) {
+            respuesta = "Puedes llamarnos al 900 123 456 o escribirnos a soporte@techstorepro.com.";
+        } else if (duda.includes("hola") || duda.includes("buenos dias")) {
+            respuesta = "¡Hola de nuevo! ¿Qué duda tienes sobre nuestros servicios técnicos?";
+        }
+        
+        if (respuesta !== "") {
+            addMessage(respuesta, 'bot');
+        } else {
+            prepararEnvioAlAdmin(preguntaUser);
+        }
+    }
+
+    let dudaPendienteParaAdmin = "";
+
+    function prepararEnvioAlAdmin(originalDuda) {
+        dudaPendienteParaAdmin = originalDuda; 
+        const loggedUser = localStorage.getItem("user");
+
+        if (loggedUser) {
+            finalizarEnvioAlAdmin(loggedUser);
+        } else {
+            addMessage("Lo siento, no tengo una respuesta automática para esa duda.", 'bot');
+            setTimeout(() => {
+                addMessage("Para enviarle tu consulta a un técnico humano, por favor escribe tu nombre:", 'bot');
+                esperandoIdentificacion = true; 
+            }, 500);
+        }
+    }
+
+    function finalizarEnvioAlAdmin(nombreIdentificado) {
+        esperandoIdentificacion = false;
+        addMessage(`¡Gracias ${nombreIdentificado}! He enviado tu duda ("${dudaPendienteParaAdmin}") a nuestro equipo técnico. Te responderemos pronto.`, 'bot');
+        dudaPendienteParaAdmin = ""; 
+    }
+
+});
+
+function cerrarSesion(){
+    localStorage.removeItem("user");
+    window.location.reload();
+}
+</script>
+
+</body>
+</html>

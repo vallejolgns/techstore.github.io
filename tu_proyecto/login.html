@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login - Dani Repara</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+    background:url('Gemini_Generated_Image_3o6tjy3o6tjy3o6t.png') no-repeat center center fixed;
+    background-size:cover;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:flex-start;
+    padding-left:5%;
+}
+
+body::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.25);
+    z-index:1;
+}
+
+.login-container{
+    position:relative;
+    z-index:2;
+    background:rgba(15,25,35,0.88);
+    padding:40px;
+    border-radius:12px;
+    border:2px solid #00f2ff;
+    width:100%;
+    max-width:380px;
+    color:white;
+}
+
+h2{
+    margin-bottom:25px;
+    text-align:center;
+    color:#00f2ff;
+}
+
+.input-group{margin-bottom:20px;}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border-radius:6px;
+    border:1px solid #444;
+    background:rgba(255,255,255,0.05);
+    color:white;
+}
+
+.login-btn{
+    width:100%;
+    padding:14px;
+    background:#00f2ff;
+    border:none;
+    border-radius:6px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.login-btn:hover{background:#00c8d4;}
+
+.register-link{
+    margin-top:20px;
+    text-align:center;
+    font-size:14px;
+}
+
+.register-link a{
+    color:#00f2ff;
+    text-decoration:none;
+}
+
+.register-link a:hover{
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-container">
+    <h2>Acceso Dani Repara</h2>
+
+    <div class="input-group">
+        <label>Correo electrónico</label>
+        <input type="email" id="email" placeholder="ejemplo@email.com">
+    </div>
+
+    <div class="input-group">
+        <label>Contraseña</label>
+        <input type="password" id="pass">
+    </div>
+
+    <button class="login-btn" onclick="iniciarSesion()">Iniciar Sesión</button>
+
+    <div class="register-link">
+        ¿No tienes cuenta? <a href="register.html">Regístrate aquí</a>
+    </div>
+</div>
+
+<script>
+function iniciarSesion(){
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("pass").value;
+
+    if(email === "" || password === ""){
+        alert("Completa todos los campos");
+        return;
+    }
+
+    // Obtener base de datos
+    let usersDB = JSON.parse(localStorage.getItem("techstoreUsersDB")) || [];
+
+    // Buscar usuario por email
+    const userFound = usersDB.find(user => user.email === email);
+
+    if(!userFound){
+        alert("No existe una cuenta con este correo");
+        return;
+    }
+
+    // Verificar contraseña
+    if(userFound.password !== password){
+        alert("Contraseña incorrecta");
+        return;
+    }
+
+    // Login correcto → guardar sesión
+    localStorage.setItem("user", userFound.username);
+
+    alert("Bienvenido " + userFound.username + " ✅");
+    window.location.href = "inicio.html";
+}
+</script>
+
+</body>
+</html>
